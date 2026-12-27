@@ -21,7 +21,7 @@ export default function Jobs() {
                 <ul>{j.gaps.map((g: any) => <li key={g.skill}>Improve <b>{g.skill}</b>: {g.score} now, {g.required} needed</li>)}</ul>
               ) : <p className="notice good">You meet the skill requirements.</p>}
               {j.application ? <Badge text={`Application: ${label(j.application)}`} /> : (
-                <button onClick={() => window.confirm('Apply? The recruiter will be able to view your skill profile.') && action.run(async () => { const r = await api(`/candidate/jobs/${j._id}/apply`, 'POST'); await reload(); return r; })}>Apply</button>
+                <button className="cta" onClick={() => window.confirm('Apply? The recruiter will be able to view your skill profile.') && action.run(async () => { const r = await api(`/candidate/jobs/${j._id}/apply`, 'POST'); await reload(); return r; })}>Apply</button>
               )}
             </div>
           ))}

@@ -18,7 +18,7 @@ export default function Overview() {
             ['Invitations accepted', invites.data.invitations.filter((i: any) => i.status === 'accepted').length],
           ]} />
           <p className="row">
-            <Link className="button" href="/recruiter/candidates">Search candidates</Link>
+            <Link className="button cta" href="/recruiter/candidates">Search candidates</Link>
             <Link className="button ghost" href="/recruiter/jobs">Post a job</Link>
           </p>
         </>

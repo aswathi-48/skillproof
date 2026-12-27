@@ -66,7 +66,7 @@ export default function Projects() {
             ))}
           </div>
           <p className="row">
-            <button disabled={action.busy}>Submit for review</button>
+            <button className="cta" disabled={action.busy}>Submit for review</button>
             <button type="button" className="ghost" disabled={action.busy} onClick={(e) => e.currentTarget.form!.reportValidity() && save(e.currentTarget.form!, false)}>Save draft</button>
             <button type="button" className="ghost" onClick={() => setEditing(null)}>Cancel</button>
           </p>

@@ -18,7 +18,7 @@ export default function Overview() {
             ['Passed', results.data.attempts.filter((a: any) => a.passed).length],
           ]} />
           <p className="row">
-            <Link className="button" href="/candidate/assessments">Take an assessment</Link>
+            <Link className="button cta" href="/candidate/assessments">Take an assessment</Link>
             <Link className="button ghost" href="/candidate/projects">Submit a project</Link>
             <Link className="button ghost" href="/candidate/passport">View Skill Passport</Link>
           </p>

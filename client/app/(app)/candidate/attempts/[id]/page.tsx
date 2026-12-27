@@ -99,7 +99,7 @@ function Runner({ id, data, done }: { id: string; data: any; done: () => void })
           )}
         </fieldset>
       ))}
-      <button disabled={action.busy} onClick={() => window.confirm('Submit your answers? You cannot change them afterwards.') && submit()}>Submit assessment</button>
+      <button className="cta" disabled={action.busy} onClick={() => window.confirm('Submit your answers? You cannot change them afterwards.') && submit()}>Submit assessment</button>
     </div>
   );
 }

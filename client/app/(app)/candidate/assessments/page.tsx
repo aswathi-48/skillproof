@@ -29,7 +29,7 @@ export default function Catalogue() {
               </p>
               <p className="muted">{a.durationMinutes} min · pass {a.passingScore}% · {a.used}/{a.attemptLimit} attempts used{a.best >= 0 ? ` · best ${a.best}%` : ''}</p>
               <p>{a.instructions}</p>
-              <button disabled={action.busy || (!a.inProgress && a.used >= a.attemptLimit)} onClick={() => start(a)}>
+              <button className="cta" disabled={action.busy || (!a.inProgress && a.used >= a.attemptLimit)} onClick={() => start(a)}>
                 {a.inProgress ? 'Resume' : a.used >= a.attemptLimit ? 'No attempts left' : 'Start'}
               </button>
             </div>

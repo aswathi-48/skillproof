@@ -46,7 +46,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           const on = href === `/${user.role}` ? path === href : path.startsWith(href);
           return <Link key={href} href={href} className={`item${on ? ' on' : ''}`}>{text}</Link>;
         })}
-        <button onClick={async () => { await api('/auth/logout', 'POST'); window.location.assign('/login'); }}>Log out</button>
+        <div className="account">
+          <div>
+            <strong>{user.name}</strong>
+            <span>{user.role}</span>
+          </div>
+          <button onClick={async () => { await api('/auth/logout', 'POST'); window.location.assign('/login'); }}>Log out</button>
+        </div>
       </aside>
       <main className="main">
         {user.status === 'pending' && <p className="notice bad">Your account is awaiting administrator approval. Most features are locked until then.</p>}
