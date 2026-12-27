@@ -90,6 +90,9 @@ test('admin builds and publishes assessments', async () => {
 
   ids.mcq = (await admin('POST', '/admin/assessments', { ...settings, title: 'MCQ test' }, 201)).assessment._id;
   await admin('PUT', `/admin/assessments/${ids.mcq}`, { status: 'active' }, 400);
+  const empty = (await admin('POST', '/admin/assessments', { ...settings, title: 'Empty draft' }, 201)).assessment._id;
+  await admin('PUT', `/admin/assessments/${empty}`, { status: 'archived' });
+  await admin('PUT', `/admin/assessments/${empty}`, { status: 'published' }, 400);
   ids.q1 = (await admin('POST', `/admin/assessments/${ids.mcq}/questions`, { type: 'single', prompt: 'Pick the second', options: ['a', 'b'], correct: [1], marks: 10 }, 201)).question._id;
   await admin('PUT', `/admin/assessments/${ids.mcq}`, { status: 'active' });
   await admin('POST', `/admin/assessments/${ids.mcq}/questions`, { type: 'coding', prompt: 'Too late now', marks: 5 }, 409);

@@ -70,7 +70,8 @@ authoring.put('/:id', async (req, res) => {
   if (!isAdmin(req)) {
     if (assessment.status !== 'draft' || (body.status && body.status !== 'draft')) fail(403, 'Only an administrator can publish or change published assessments');
   }
-  if (body.status && body.status !== 'draft') {
+  // Drafts and archived assessments may be empty; anything candidates can see may not.
+  if (body.status && !['draft', 'archived'].includes(body.status)) {
     if (!(await M.Question.exists({ assessment: assessment._id }))) fail(400, 'Add at least one question before publishing');
   }
   if (body.status === 'draft' && (await M.Attempt.exists({ assessment: assessment._id }))) fail(409, 'It has attempts and cannot return to draft');
