@@ -20,6 +20,12 @@ Edit `server/.env`: set `JWT_SECRET` and `SEED_PASSWORD`. Then:
 npm run seed
 ```
 
+Optional sample students, a job and a training batch for demos:
+
+```powershell
+npm run seed:demo
+```
+
 In one terminal:
 
 ```powershell
